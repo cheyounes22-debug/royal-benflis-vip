@@ -1,765 +1,737 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal Benflis — Suite VIP & Gestion Complète</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f2ea;
-      --card: #ffffff;
-      --soft: #fcfaf6;
-      --ink: #1e1913;
-      --muted: #6f6556;
-      --gold: #b89146;
-      --gold-soft: #efe5d1;
-      --dark: #18140f;
-      --ok: #1f7a4c;
-      --warn: #b45309;
-      --border: rgba(184, 145, 70, 0.28);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Cairo', system-ui, sans-serif;
-    }
-    /* Top Demo & Nav Bar */
-    .top-strip {
-      background: var(--dark);
-      color: #f3dfb0;
-      padding: 8px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .pill-btn {
-      border: 1px solid rgba(243,223,176,0.3);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .pill-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Royal Benflis — Aperçu Suite VIP (Démo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg: #f6f2ea;
+--card: #ffffff;
+--soft: #fcfaf6;
+--ink: #1e1913;
+--muted: #6f6556;
+--gold: #b89146;
+--gold-soft: #efe5d1;
+--dark: #18140f;
+--ok: #1f7a4c;
+--warn: #b45309;
+--border: rgba(184, 145, 70, 0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: 'Cairo', system-ui, sans-serif;
+}
 
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 450px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background: #1a140d;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: brightness(0.55);
-    }
-    .hero-overlay {
-      position: relative; z-index: 2;
-      width: 100%;
-      background: linear-gradient(to top, rgba(16,13,9,0.95) 0%, rgba(16,13,9,0.6) 60%, transparent 100%);
-      padding: 40px 18px 30px;
-      color: #fff;
-    }
-    .container { max-width: 1120px; margin: 0 auto; }
-    .brand-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .crown {
-      width: 52px; height: 52px; border-radius: 50%;
-      border: 1.5px solid rgba(235,204,138,0.75);
-      background: rgba(24,20,15,0.75);
-      display: grid; place-items: center;
-      color: #ebd08d; font-size: 1.35rem;
-    }
-    .eyebrow { letter-spacing: 2.2px; font-size: 0.74rem; color: #e5c683; font-weight: 700; }
-    .hero h1 {
-      margin: 4px 0 10px;
-      font-family: 'Cormorant Garamond', 'Cairo', serif;
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      line-height: 1.06;
-    }
-    .hero h1 em { font-style: italic; color: #f1d79b; }
-    .hero p { margin: 0 0 18px; max-width: 640px; color: rgba(255,255,255,0.88); font-size: 0.95rem; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .hero-link {
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #fff;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .hero-link.gold { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+/* Top Bar */
+.top-strip {
+background: var(--dark);
+color: #f3dfb0;
+padding: 8px 14px;
+font-size: 0.78rem;
+font-weight: 700;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+position: sticky;
+top: 0;
+z-index: 50;
+border-bottom: 1px solid var(--border);
+}
+.nav-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill-btn {
+border: 1px solid rgba(243,223,176,0.3);
+background: rgba(255,255,255,0.08);
+color: #fff;
+padding: 4px 11px;
+border-radius: 999px;
+font-family: inherit;
+font-size: 0.75rem;
+font-weight: 700;
+cursor: pointer;
+text-decoration: none;
+}
+.pill-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
 
-    /* Sections & Cards */
-    .main-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 46px; }
-    .section-title {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
-      gap: 10px; margin: 8px 0 14px;
-    }
-    .section-title h2 {
-      margin: 0;
-      font-family: 'Cormorant Garamond', 'Cairo', serif;
-      font-size: 1.95rem;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 40px rgba(30,25,19,0.06);
-      margin-bottom: 22px;
-    }
+/* Hero */
+.hero {
+position: relative;
+min-height: 440px;
+display: flex;
+align-items: flex-end;
+overflow: hidden;
+background: #1a140d;
+}
+.hero-bg {
+position: absolute; inset: 0;
+width: 100%; height: 100%;
+object-fit: cover;
+filter: brightness(0.6);
+}
+.hero-overlay {
+position: relative; z-index: 2;
+width: 100%;
+background: linear-gradient(to top, rgba(16,13,9,0.95) 0%, rgba(16,13,9,0.58) 62%, transparent 100%);
+padding: 38px 18px 28px;
+color: #fff;
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.brand-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.crown {
+width: 52px; height: 52px; border-radius: 50%;
+border: 1.5px solid rgba(235,204,138,0.75);
+background: rgba(24,20,15,0.75);
+display: grid; place-items: center;
+color: #ebd08d; font-size: 1.35rem;
+}
+.eyebrow { letter-spacing: 2.2px; font-size: 0.74rem; color: #e5c683; font-weight: 700; }
+.hero h1 {
+margin: 4px 0 10px;
+font-family: 'Cormorant Garamond', 'Cairo', serif;
+font-size: clamp(2.1rem, 5vw, 3.4rem);
+line-height: 1.06;
+}
+.hero h1 em { font-style: italic; color: #f1d79b; }
+.hero p { margin: 0 0 16px; max-width: 650px; color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-link {
+background: rgba(255,255,255,0.14);
+backdrop-filter: blur(8px);
+border: 1px solid rgba(255,255,255,0.25);
+color: #fff;
+padding: 8px 15px;
+border-radius: 999px;
+font-size: 0.84rem;
+font-weight: 700;
+text-decoration: none;
+}
+.hero-link.gold { background: var(--gold); color: var(--dark); border-color: var(--gold); }
 
-    /* Halls Showcase (Vitrine) */
-    .halls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 22px; }
-    .hall-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      overflow: hidden; box-shadow: 0 10px 28px rgba(30,25,19,0.05);
-      display: flex; flex-direction: column;
-    }
-    .hall-img { height: 175px; position: relative; }
-    .hall-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hall-tag {
-      position: absolute; top: 12px; inset-inline-start: 12px;
-      background: rgba(24,20,15,0.85); color: #f3dfb0;
-      padding: 4px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-    }
-    .hall-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .hall-body h3 { margin: 0; font-family: 'Cormorant Garamond', 'Cairo', serif; font-size: 1.45rem; }
-    .hall-meta { color: var(--muted); font-size: 0.85rem; }
+/* Layout */
+.main-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 46px; }
+.section-title {
+display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+gap: 10px; margin: 8px 0 14px;
+}
+.section-title h2 {
+margin: 0;
+font-family: 'Cormorant Garamond', 'Cairo', serif;
+font-size: 1.95rem;
+}
+.panel {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 26px;
+padding: 22px 16px;
+box-shadow: 0 14px 40px rgba(30,25,19,0.06);
+margin-bottom: 22px;
+}
+.demo-pill {
+display: inline-flex; align-items: center; gap: 8px;
+background: var(--gold-soft); color: #7e5d1e; border: 1px solid var(--border);
+padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+}
 
-    /* Simulator (Devis Express) */
-    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: end; }
-    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
-    .field input, .field select {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--soft); color: var(--ink); font-family: inherit;
-    }
-    .quote-box {
-      background: var(--gold-soft); border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      margin-top: 14px;
-    }
-    .btn-gold {
-      background: var(--gold); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 12px; font-family: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
-    }
-    .btn-dark {
-      background: var(--dark); color: #f3dfb0; border: none; padding: 10px 16px;
-      border-radius: 12px; font-family: inherit; font-weight: 700; cursor: pointer;
-    }
+/* Halls & Gallery */
+.halls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.hall-card {
+background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+overflow: hidden; box-shadow: 0 10px 28px rgba(30,25,19,0.05);
+display: flex; flex-direction: column;
+}
+.hall-img { height: 185px; position: relative; background: #221a11; }
+.hall-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hall-tag {
+position: absolute; top: 12px; inset-inline-start: 12px;
+background: rgba(24,20,15,0.86); color: #f3dfb0;
+padding: 4px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+}
+.hall-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.hall-body h3 { margin: 0; font-family: 'Cormorant Garamond', 'Cairo', serif; font-size: 1.48rem; }
+.hall-meta { color: var(--muted); font-size: 0.86rem; }
 
-    /* PIN & Roles */
-    .center-box { text-align: center; max-width: 560px; margin: 0 auto 16px; }
-    .key-badge {
-      width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px;
-      background: var(--dark); color: #ebd08d; display: grid; place-items: center; font-size: 1.35rem;
-    }
-    .demo-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold-soft); color: #7e5d1e; border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-    }
-    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 14px 0 6px; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--gold); }
-    .dot.on { background: var(--gold); }
-    .keypad {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
-      max-width: 320px; margin: 10px auto 18px;
-    }
-    .key {
-      border: 1px solid var(--border); background: var(--soft); color: var(--ink);
-      padding: 11px; border-radius: 13px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
-    }
-    .key:hover { background: var(--gold-soft); border-color: var(--gold); }
-    .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-    .role-btn {
-      border: 1px solid var(--border); background: var(--soft); border-radius: 16px;
-      padding: 14px; text-align: start; cursor: pointer; font-family: inherit;
-    }
-    .role-btn.active, .role-btn:hover { background: var(--gold-soft); border-color: var(--gold); }
-    .role-btn b { display: block; font-size: 0.98rem; }
-    .role-btn small { color: var(--muted); font-size: 0.8rem; }
+/* Simulator */
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-items: end; }
+.field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+.field input, .field select {
+width: 100%; padding: 10px 12px; border-radius: 12px;
+border: 1px solid var(--border); background: var(--soft); color: var(--ink); font-family: inherit;
+}
+.quote-box {
+background: var(--gold-soft); border: 1px solid var(--border); border-radius: 18px;
+padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+margin-top: 14px;
+}
+.btn-gold {
+background: var(--gold); color: #fff; border: none; padding: 10px 16px;
+border-radius: 12px; font-family: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn-dark {
+background: var(--dark); color: #f3dfb0; border: none; padding: 10px 16px;
+border-radius: 12px; font-family: inherit; font-weight: 700; cursor: pointer;
+}
 
-    /* Workspace Tabs & KPIs */
-    .ws-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tab {
-      border: 1px solid var(--border); background: var(--soft); color: var(--ink);
-      padding: 8px 13px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-    }
-    .tab.active { background: var(--dark); color: #f3dfb0; border-color: var(--dark); }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 11px; margin-bottom: 16px; }
-    .kpi { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
-    .kpi b { font-size: 1.25rem; color: #8d6721; display: block; }
-    .kpi span { color: var(--muted); font-size: 0.8rem; }
+/* PIN & Roles */
+.center-box { text-align: center; max-width: 580px; margin: 0 auto 16px; }
+.key-badge {
+width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px;
+background: var(--dark); color: #ebd08d; display: grid; place-items: center; font-size: 1.35rem;
+}
+.pin-dots { display: flex; justify-content: center; gap: 12px; margin: 14px 0 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--gold); }
+.dot.on { background: var(--gold); }
+.keypad {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+max-width: 320px; margin: 10px auto 18px;
+}
+.key {
+border: 1px solid var(--border); background: var(--soft); color: var(--ink);
+padding: 11px; border-radius: 13px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.key:hover { background: var(--gold-soft); border-color: var(--gold); }
+.roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.role-btn {
+border: 1px solid var(--border); background: var(--soft); border-radius: 16px;
+padding: 14px; text-align: start; cursor: pointer; font-family: inherit;
+}
+.role-btn.active, .role-btn:hover { background: var(--gold-soft); border-color: var(--gold); }
+.role-btn b { display: block; font-size: 0.98rem; }
+.role-btn small { color: var(--muted); font-size: 0.8rem; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .subcard { background: var(--soft); border: 1px solid var(--border); border-radius: 18px; padding: 15px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 540px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: start; font-size: 0.85rem; }
-    th { color: #7e5d1e; }
-    .status-ok { color: var(--ok); font-weight: 700; }
-    .status-warn { color: var(--warn); font-weight: 700; }
+/* Workspace */
+.ws-header {
+display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.tab {
+border: 1px solid var(--border); background: var(--soft); color: var(--ink);
+padding: 8px 13px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+}
+.tab.active { background: var(--dark); color: #f3dfb0; border-color: var(--dark); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 11px; margin-bottom: 16px; }
+.kpi { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
+.kpi b { font-size: 1.22rem; color: #8d6721; display: block; }
+.kpi span { color: var(--muted); font-size: 0.8rem; }
 
-    .tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
-    .tbl-item {
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-      background: #fff; font-family: inherit; cursor: pointer; text-align: center;
-    }
-    .tbl-item.vip { background: #fbf3e1; border-color: var(--gold); }
-    .tbl-item.booked { background: var(--dark); color: #f3dfb0; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.subcard { background: var(--soft); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; min-width: 460px; }
+th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: start; font-size: 0.8rem; white-space: nowrap; }
+th { color: #7e5d1e; }
+.status-ok { color: var(--ok); font-weight: 700; }
+.status-warn { color: var(--warn); font-weight: 700; }
 
-    /* QR Scanner Simulator */
-    .qr-box {
-      border: 2px dashed var(--gold); border-radius: 18px; padding: 18px; text-align: center;
-      background: #fff; max-width: 420px; margin: 0 auto;
-    }
-    .qr-ticket {
-      font-family: monospace; font-size: 1.05rem; background: var(--gold-soft);
-      padding: 8px 12px; border-radius: 10px; display: inline-block; margin: 8px 0;
-    }
+.tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.tbl-item {
+border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+background: #fff; font-family: inherit; cursor: pointer; text-align: center;
+}
+.tbl-item.vip { background: #fbf3e1; border-color: var(--gold); }
+.tbl-item.booked { background: var(--dark); color: #f3dfb0; }
 
-    /* Footer CTA */
-    .cta-box {
-      background: var(--dark); color: #fff; border-radius: 24px; padding: 22px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-    }
-    .cta-box b { color: #f1d79b; font-size: 1.1rem; display: block; }
-    .cta-box small { color: rgba(255,255,255,0.8); }
-    .hidden { display: none !important; }
-  </style>
+.qr-box {
+border: 2px dashed var(--gold); border-radius: 18px; padding: 18px; text-align: center;
+background: #fff; max-width: 420px; margin: 0 auto;
+}
+.qr-ticket {
+font-family: monospace; font-size: 1.05rem; background: var(--gold-soft);
+padding: 8px 12px; border-radius: 10px; display: inline-block; margin: 8px 0;
+}
+
+/* Footer CTA */
+.cta-box {
+background: var(--dark); color: #fff; border-radius: 24px; padding: 22px;
+display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+}
+.cta-box b { color: #f1d79b; font-size: 1.1rem; display: block; }
+.cta-box small { color: rgba(255,255,255,0.82); }
+.hidden { display: none !important; }
+</style>
 </head>
 <body>
-  <!-- Sticky Top Demo Strip -->
-  <div class="top-strip">
-    <span data-i18n="strip">SUITE COMPLÈTE DÉMO — Royal Benflis (Vitrine + Gestion + Finances + Contrôle QR)</span>
-    <div class="nav-actions">
-      <a class="pill-btn" href="#vitrine" data-i18n="navVitrine">Salles</a>
-      <a class="pill-btn" href="#simulateur" data-i18n="navSim">Devis</a>
-      <a class="pill-btn" href="#espacePro" data-i18n="navPro">Gestion Pro</a>
-      <button class="pill-btn active" id="btnFr" onclick="setLang('fr')">FR</button>
-      <button class="pill-btn" id="btnAr" onclick="setLang('ar')">AR</button>
-    </div>
-  </div>
+<div class="top-strip">
+<span data-i18n="strip">APERÇU DÉMO — Royal Benflis (Vitrine + Devis + Gestion + Tables + QR)</span>
+<div class="nav-actions">
+<a class="pill-btn" href="#vitrine" data-i18n="navVitrine">Salles</a>
+<a class="pill-btn" href="#simulateur" data-i18n="navSim">Devis</a>
+<a class="pill-btn" href="#espacePro" data-i18n="navPro">Gestion Pro</a>
+<button class="pill-btn active" id="btnFr" onclick="setLang('fr')">FR</button>
+<button class="pill-btn" id="btnAr" onclick="setLang('ar')">AR</button>
+</div>
+</div>
 
-  <!-- Luxury Hero -->
-  <header class="hero">
-    <img class="hero-bg" id="heroBg" alt="Royal Benflis" />
-    <div class="hero-overlay">
-      <div class="container">
-        <div class="brand-head">
-          <div class="crown">♛</div>
-          <div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;line-height:1">Royal Benflis</div>
-            <div class="eyebrow">CONSTANTINE · SALLES & RÉCEPTIONS</div>
-          </div>
-        </div>
-        <div class="eyebrow" data-i18n="welcome">BIENVENUE</div>
-        <h1 data-i18n="heroTitle">L'art de recevoir, <em>avec élégance.</em></h1>
-        <p data-i18n="heroSub">Vitrine client haut de gamme, simulateur de devis instantané, calendrier, acomptes, plan de tables et contrôle d'accès QR réunis dans une seule plateforme.</p>
-        <div class="hero-links">
-          <a class="hero-link gold" href="#simulateur" data-i18n="ctaSim">Simuler un devis</a>
-          <a class="hero-link" href="#espacePro" onclick="switchTab('cal')" data-i18n="tagCal">Calendrier & Acomptes</a>
-          <a class="hero-link" href="#espacePro" onclick="switchTab('tables')" data-i18n="tagTbl">Tables</a>
-          <a class="hero-link" href="#espacePro" onclick="switchTab('guests')" data-i18n="tagGst">Invités & QR</a>
-        </div>
-      </div>
-    </div>
-  </header>
+<header class="hero">
+<img class="hero-bg" id="heroBg" alt="Royal Benflis" />
+<div class="hero-overlay">
+<div class="container">
+<div class="brand-head">
+<div class="crown">♛</div>
+<div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;line-height:1">Royal Benflis</div>
+<div class="eyebrow">CONSTANTINE · SALLES & RÉCEPTIONS</div>
+</div>
+</div>
+<div class="eyebrow" data-i18n="welcome">APERÇU INTERACTIF</div>
+<h1 data-i18n="heroTitle">L'art de recevoir, <em>avec élégance.</em></h1>
+<p data-i18n="heroSub">Maquette fonctionnelle prête pour validation : présentation des salles, simulateur de devis WhatsApp, suivi des acomptes, plan de tables et contrôle d'entrée QR.</p>
+<div class="hero-links">
+<a class="hero-link gold" href="#simulateur" data-i18n="ctaSim">Simuler un devis</a>
+<a class="hero-link" href="#espacePro" onclick="switchTab('cal')" data-i18n="tagCal">Calendrier & Acomptes</a>
+<a class="hero-link" href="#espacePro" onclick="switchTab('tables')" data-i18n="tagTbl">Tables</a>
+<a class="hero-link" href="#espacePro" onclick="switchTab('guests')" data-i18n="tagGst">Invités & QR</a>
+</div>
+</div>
+</div>
+</header>
 
-  <main class="main-wrap">
-    <!-- 1. Vitrine des Salles -->
-    <div class="section-title" id="vitrine">
-      <h2 data-i18n="hallsTitle">Nos Salles & Espaces VIP</h2>
-      <span style="color:var(--muted);font-size:0.86rem" data-i18n="hallsSub">Présentation publique prête pour votre domaine .com</span>
-    </div>
-    <section class="halls-grid" id="hallsGrid"></section>
+<main class="main-wrap">
+<div class="section-title" id="vitrine">
+<h2 data-i18n="hallsTitle">Nos Salles & Espaces VIP</h2>
+<span class="demo-pill" data-i18n="hallsSub">Visuels démo · Remplaçables par vos photos HD</span>
+</div>
+<section class="halls-grid" id="hallsGrid"></section>
 
-    <!-- 2. Simulateur de Devis Client -->
-    <section class="panel" id="simulateur">
-      <div class="section-title" style="margin-top:0">
-        <h2 data-i18n="simTitle">Simulateur de Réservation & Devis</h2>
-        <span class="demo-pill" data-i18n="simBadge">Calcul instantané pour vos clients</span>
-      </div>
-      <div class="sim-grid">
-        <div class="field">
-          <label data-i18n="lblHall">Choisir la salle</label>
-          <select id="simHall" onchange="calcQuote()">
-            <option value="4500">Salon Royal (4 500 DZD / invité)</option>
-            <option value="3800">Salon Sofiane (3 800 DZD / invité)</option>
-            <option value="3200">Jardin Réception (3 200 DZD / invité)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label data-i18n="lblPax">Nombre d'invités</label>
-          <input type="number" id="simPax" value="250" min="50" max="600" oninput="calcQuote()" />
-        </div>
-        <div class="field">
-          <label data-i18n="lblPack">Formule</label>
-          <select id="simPack" onchange="calcQuote()">
-            <option value="0">Salle + Mise en place standard</option>
-            <option value="120000">Pack Royal (Décoration + Sonorisation +120 000 DZD)</option>
-          </select>
-        </div>
-      </div>
-      <div class="quote-box">
-        <div>
-          <small style="color:var(--muted)" data-i18n="estLabel">Estimation totale indicative :</small>
-          <div style="font-size:1.55rem;font-weight:800;color:#7e5d1e" id="quoteTotal">1 125 000 DZD</div>
-        </div>
-        <a class="btn-gold" id="waQuoteBtn" target="_blank" data-i18n="sendQuoteWa">Envoyer cette demande sur WhatsApp</a>
-      </div>
-    </section>
+<section class="panel" id="simulateur">
+<div class="section-title" style="margin-top:0">
+<h2 data-i18n="simTitle">Simulateur de Réservation & Devis</h2>
+<span class="demo-pill" data-i18n="simBadge">Calcul instantané pour vos clients</span>
+</div>
+<div class="sim-grid">
+<div class="field">
+<label data-i18n="lblHall">Choisir la salle</label>
+<select id="simHall" onchange="calcQuote()">
+<option value="4500">Salon Royal (4 500 DZD / invité)</option>
+<option value="3800">Salon Sofiane (3 800 DZD / invité)</option>
+<option value="3200">Jardin Réception (3 200 DZD / invité)</option>
+</select>
+</div>
+<div class="field">
+<label data-i18n="lblPax">Nombre d'invités</label>
+<input type="number" id="simPax" value="250" min="50" max="600" placeholder="200 (défaut)" oninput="calcQuote()" />
+</div>
+<div class="field">
+<label data-i18n="lblPack">Formule</label>
+<select id="simPack" onchange="calcQuote()">
+<option value="0">Salle + Mise en place standard</option>
+<option value="120000">Pack Royal (Décoration + Sonorisation +120 000 DZD)</option>
+</select>
+</div>
+</div>
+<div class="quote-box">
+<div>
+<small style="color:var(--muted)" id="quoteNote">Estimation totale indicative (250 invités) :</small>
+<div style="font-size:1.55rem;font-weight:800;color:#7e5d1e" id="quoteTotal">1 125 000 DZD</div>
+</div>
+<a class="btn-gold" id="waQuoteBtn" target="_blank" rel="noopener" data-i18n="sendQuoteWa">Envoyer cette demande sur WhatsApp</a>
+</div>
+</section>
 
-    <!-- 3. Accès Sécurisé & Rôles -->
-    <section class="panel" id="espacePro">
-      <div class="center-box">
-        <div class="key-badge">🗝</div>
-        <h2 style="margin:0;font-family:'Cormorant Garamond','Cairo',serif;font-size:2rem" data-i18n="pinTitle">Espace Gestion & Administration</h2>
-        <p style="margin:4px 0 10px;color:var(--muted);font-size:0.9rem" data-i18n="pinSub">Saisissez un code PIN démo (4 chiffres) ou cliquez sur un rôle pour tester l'espace interne</p>
-        <div class="demo-pill">● <span data-i18n="demoRoleHint">وضع العرض التجريبي — اختر الدور للدخول السريع</span></div>
-      </div>
+<section class="panel" id="espacePro">
+<div class="center-box">
+<div class="key-badge">🗝</div>
+<h2 style="margin:0;font-family:'Cormorant Garamond','Cairo',serif;font-size:2rem" data-i18n="pinTitle">Espace Gestion & Administration</h2>
+<p style="margin:4px 0 10px;color:var(--muted);font-size:0.9rem" data-i18n="pinSub">Saisissez un code PIN démo (4 chiffres) ou choisissez un rôle pour tester l'espace interne</p>
+<div class="demo-pill">● <span data-i18n="demoRoleHint">معاينة تجريبية — اختر الدور للدخول السريع</span></div>
+</div>
 
-      <div class="pin-dots" id="pinDots">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      </div>
-      <div class="keypad" id="keypad"></div>
+<div class="pin-dots" id="pinDots">
+<span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+</div>
+<div class="keypad" id="keypad"></div>
 
-      <div class="roles-grid">
-        <button class="role-btn active" id="roleAdmin" onclick="setRole('Admin')">
-          <b>🛡 Admin</b>
-          <small data-i18n="rAdmin">Accès total : Finances, acomptes & tarifs</small>
-        </button>
-        <button class="role-btn" id="roleManager" onclick="setRole('Manager')">
-          <b>💼 Manager</b>
-          <small data-i18n="rManager">Planning des salles & plan de tables</small>
-        </button>
-        <button class="role-btn" id="roleReception" onclick="setRole('Reception')">
-          <b>✦ Réception</b>
-          <small data-i18n="rReception">Accueil invités & contrôle QR</small>
-        </button>
-      </div>
-    </section>
+<div class="roles-grid">
+<button class="role-btn active" id="roleAdmin" onclick="setRole('Admin')">
+<b>🛡 Admin</b>
+<small data-i18n="rAdmin">Accès total : Finances, acomptes & tarifs</small>
+</button>
+<button class="role-btn" id="roleManager" onclick="setRole('Manager')">
+<b>💼 Manager</b>
+<small data-i18n="rManager">Planning des salles & plan de tables</small>
+</button>
+<button class="role-btn" id="roleReception" onclick="setRole('Reception')">
+<b>✦ Réception</b>
+<small data-i18n="rReception">Accueil invités & contrôle QR</small>
+</button>
+</div>
+</section>
 
-    <!-- 4. Dashboard Complet (Calendrier + Finances + Tables + Invités/QR) -->
-    <section class="panel" id="dashboard">
-      <div class="ws-header">
-        <div>
-          <small style="color:var(--muted)" data-i18n="activeRoleTxt">Rôle actif :</small>
-          <b id="activeRoleName" style="color:#8d6721">Admin (Démo Complète)</b>
-        </div>
-        <div class="tabs">
-          <button class="tab active" id="tabCal" onclick="switchTab('cal')" data-i18n="tCal">Calendrier & Acomptes</button>
-          <button class="tab" id="tabTables" onclick="switchTab('tables')" data-i18n="tTbl">Plan de Tables</button>
-          <button class="tab" id="tabGuests" onclick="switchTab('guests')" data-i18n="tGst">Invités & Contrôle QR</button>
-        </div>
-      </div>
+<section class="panel" id="dashboard">
+<div class="ws-header">
+<div>
+<small style="color:var(--muted)" data-i18n="activeRoleTxt">Rôle actif :</small>
+<b id="activeRoleName" style="color:#8d6721">Admin (Démo)</b>
+</div>
+<div class="tabs">
+<button class="tab active" id="tabCal" onclick="switchTab('cal')" data-i18n="tCal">Calendrier & Acomptes</button>
+<button class="tab" id="tabTables" onclick="switchTab('tables')" data-i18n="tTbl">Plan de Tables</button>
+<button class="tab" id="tabGuests" onclick="switchTab('guests')" data-i18n="tGst">Invités & Contrôle QR</button>
+</div>
+</div>
 
-      <div class="kpis">
-        <div class="kpi"><b id="kEvents">3</b><span data-i18n="kEv">Réservations actives</span></div>
-        <div class="kpi"><b id="kTotal">2 692 000 DZD</b><span data-i18n="kTot">Chiffre prévisionnel</span></div>
-        <div class="kpi"><b id="kPaid" style="color:var(--ok)">1 150 000 DZD</b><span data-i18n="kPd">Acomptes encaissés</span></div>
-        <div class="kpi"><b id="kRest" style="color:var(--warn)">1 542 000 DZD</b><span data-i18n="kRs">Reste à encaisser</span></div>
-      </div>
+<div class="kpis">
+<div class="kpi"><b id="kEvents">3</b><span data-i18n="kEv">Réservations actives</span></div>
+<div class="kpi"><b id="kTotal">2 692 000 DZD</b><span data-i18n="kTot">Chiffre prévisionnel</span></div>
+<div class="kpi"><b id="kPaid" style="color:var(--ok)">1 150 000 DZD</b><span data-i18n="kPd">Acomptes encaissés</span></div>
+<div class="kpi"><b id="kRest" style="color:var(--warn)">1 542 000 DZD</b><span data-i18n="kRs">Reste à encaisser</span></div>
+</div>
 
-      <!-- Tab 1: Calendrier & Finances -->
-      <div id="viewCal" class="grid-2">
-        <div class="subcard">
-          <h3 style="margin-top:0" data-i18n="addResTitle">Nouvelle réservation & acompte</h3>
-          <div class="field" style="margin-bottom:8px"><label data-i18n="lblClient">Client / Famille</label><input id="bClient" placeholder="Famille Benali" /></div>
-          <div class="field" style="margin-bottom:8px">
-            <label data-i18n="lblHall">Salle</label>
-            <select id="bHall">
-              <option>Salon Royal</option>
-              <option>Salon Sofiane</option>
-              <option>Jardin Réception</option>
-            </select>
-          </div>
-          <div class="grid-2" style="gap:8px;margin-bottom:8px">
-            <div class="field"><label data-i18n="lblDate">Date</label><input type="date" id="bDate" value="2027-02-20" /></div>
-            <div class="field"><label data-i18n="lblPax">Invités</label><input type="number" id="bPax" value="220" /></div>
-          </div>
-          <div class="grid-2" style="gap:8px;margin-bottom:10px">
-            <div class="field"><label data-i18n="lblTotal">Total (DZD)</label><input type="number" id="bTotal" value="950000" /></div>
-            <div class="field"><label data-i18n="lblPaid">Acompte versé (DZD)</label><input type="number" id="bPaid" value="400000" /></div>
-          </div>
-          <button class="btn-dark" style="width:100%" onclick="addReservation()" data-i18n="btnSaveRes">Ajouter au planning démo</button>
-        </div>
+<div id="viewCal" class="grid-2">
+<div class="subcard">
+<h3 style="margin-top:0" data-i18n="addResTitle">Nouvelle réservation & acompte</h3>
+<div class="field" style="margin-bottom:8px"><label data-i18n="lblClient">Client / Famille</label><input id="bClient" placeholder="Famille Benali" /></div>
+<div class="field" style="margin-bottom:8px">
+<label data-i18n="lblHall">Salle</label>
+<select id="bHall">
+<option>Salon Royal</option>
+<option>Salon Sofiane</option>
+<option>Jardin Réception</option>
+</select>
+</div>
+<div class="grid-2" style="gap:8px;margin-bottom:8px">
+<div class="field"><label data-i18n="lblDate">Date</label><input type="date" id="bDate" value="2027-02-20" /></div>
+<div class="field"><label data-i18n="lblPax">Invités</label><input type="number" id="bPax" value="220" /></div>
+</div>
+<div class="grid-2" style="gap:8px;margin-bottom:10px">
+<div class="field"><label data-i18n="lblTotal">Total (DZD)</label><input type="number" id="bTotal" value="950000" /></div>
+<div class="field"><label data-i18n="lblPaid">Acompte versé (DZD)</label><input type="number" id="bPaid" value="400000" /></div>
+</div>
+<button class="btn-dark" style="width:100%" onclick="addReservation()" data-i18n="btnSaveRes">Ajouter au planning démo</button>
+</div>
 
-        <div class="subcard table-wrap">
-          <h3 style="margin-top:0" data-i18n="listResTitle">Suivi des réservations & soldes</h3>
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="lblClient">Client</th>
-                <th data-i18n="lblHall">Salle</th>
-                <th data-i18n="lblDate">Date</th>
-                <th data-i18n="lblPaid">Acompte</th>
-                <th data-i18n="lblRest">Reste</th>
-              </tr>
-            </thead>
-            <tbody id="resTable"></tbody>
-          </table>
-        </div>
-      </div>
+<div class="subcard table-wrap">
+<h3 style="margin-top:0" data-i18n="listResTitle">Suivi des réservations & soldes</h3>
+<table>
+<thead>
+<tr>
+<th data-i18n="lblClient">Client</th>
+<th data-i18n="lblHall">Salle</th>
+<th data-i18n="lblDate">Date</th>
+<th data-i18n="lblPaid">Acompte</th>
+<th data-i18n="lblRest">Reste</th>
+</tr>
+</thead>
+<tbody id="resTable"></tbody>
+</table>
+</div>
+</div>
 
-      <!-- Tab 2: Tables -->
-      <div id="viewTables" class="subcard hidden">
-        <div class="ws-header" style="border:none;padding:0;margin-bottom:10px">
-          <h3 style="margin:0" data-i18n="tblTitle">Plan de tables interactif (cliquez pour changer le statut)</h3>
-          <small style="color:var(--muted)" data-i18n="tblLegend">Libre → VIP → Réservée</small>
-        </div>
-        <div class="tables-grid" id="tablesGrid"></div>
-      </div>
+<div id="viewTables" class="subcard hidden">
+<div class="ws-header" style="border:none;padding:0;margin-bottom:10px">
+<h3 style="margin:0" data-i18n="tblTitle">Plan de tables interactif (cliquez pour changer le statut)</h3>
+<small style="color:var(--muted)" data-i18n="tblLegend">Libre → VIP → Réservée</small>
+</div>
+<div class="tables-grid" id="tablesGrid"></div>
+</div>
 
-      <!-- Tab 3: Invités & Contrôle QR -->
-      <div id="viewGuests" class="grid-2 hidden">
-        <div class="subcard table-wrap">
-          <div class="ws-header" style="border:none;padding:0;margin-bottom:10px">
-            <h3 style="margin:0" data-i18n="gstTitle">Liste des invités VIP</h3>
-            <input id="gSearch" oninput="renderGuests()" placeholder="Recherche..." style="max-width:190px;padding:6px 10px;border-radius:10px;border:1px solid var(--border)" />
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="lblClient">Invité</th>
-                <th>Table</th>
-                <th data-i18n="lblStatus">Statut</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="guestsTable"></tbody>
-          </table>
-        </div>
+<div id="viewGuests" class="grid-2 hidden">
+<div class="subcard table-wrap">
+<div class="ws-header" style="border:none;padding:0;margin-bottom:10px">
+<h3 style="margin:0" data-i18n="gstTitle">Liste des invités VIP</h3>
+<input id="gSearch" oninput="renderGuests()" placeholder="Recherche..." style="max-width:190px;padding:6px 10px;border-radius:10px;border:1px solid var(--border)" />
+</div>
+<table>
+<thead>
+<tr>
+<th data-i18n="lblClient">Invité</th>
+<th>Table</th>
+<th data-i18n="lblStatus">Statut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="guestsTable"></tbody>
+</table>
+</div>
 
-        <div class="subcard" style="display:grid;align-items:center">
-          <div class="qr-box">
-            <div style="font-weight:800;color:#7e5d1e" data-i18n="qrHead">Contrôle d'accès Entrée (Démo QR)</div>
-            <p style="font-size:0.82rem;color:var(--muted)" data-i18n="qrDesc">Simulez le scan d'une invitation numérique à l'entrée de la salle</p>
-            <div class="qr-ticket" id="qrCodePreview">RB-VIP-2027-01</div>
-            <div style="margin-top:8px">
-              <button class="btn-gold" onclick="simulateScan()" data-i18n="btnScan">Simuler un scan d'entrée</button>
-            </div>
-            <div id="scanResult" style="margin-top:10px;font-size:0.85rem;font-weight:700;color:var(--ok)"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="subcard" style="display:grid;align-items:center">
+<div class="qr-box">
+<div style="font-weight:800;color:#7e5d1e" data-i18n="qrHead">Contrôle d'accès Entrée (Démo QR)</div>
+<p style="font-size:0.82rem;color:var(--muted)" data-i18n="qrDesc">Simulez le scan d'une invitation numérique à l'entrée de la salle</p>
+<div class="qr-ticket" id="qrCodePreview">RB-VIP-2027-01</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px">
+<button class="btn-dark" onclick="validateCurrentCode()" data-i18n="btnValidate">Valider ce code</button>
+<button class="btn-gold" onclick="simulateScan()" data-i18n="btnScan">Simuler un scan</button>
+</div>
+<div id="scanResult" style="margin-top:10px;font-size:0.85rem;font-weight:700;color:var(--ok)"></div>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- 5. Final Conversion CTA -->
-    <section class="cta-box">
-      <div>
-        <b data-i18n="ctaTitle">Prêt à déployer votre plateforme officielle (.com) ?</b>
-        <small data-i18n="ctaSub">Livraison complète avec vos vraies photos, domaine .com, sauvegarde sécurisée et formation de votre équipe.</small>
-      </div>
-      <a class="btn-gold" href="https://wa.me/213795178720?text=Bonjour%2C%20nous%20avons%20test%C3%A9%20la%20suite%20compl%C3%A8te%20Royal%20Benflis." target="_blank" data-i18n="ctaBtn">Confirmer sur WhatsApp</a>
-    </section>
-  </main>
+<section class="cta-box">
+<div>
+<b data-i18n="ctaTitle">Validation de l'aperçu avant déploiement final</b>
+<small data-i18n="ctaSub">Version définitive sur domaine .com avec vos photos HD, sécurité renforcée, sauvegardes et accompagnement équipe.</small>
+</div>
+<a class="btn-gold" href="https://wa.me/213795178720?text=Bonjour%2C%20nous%20avons%20valid%C3%A9%20l%27aper%C3%A7u%20Royal%20Benflis%20pour%20la%20version%20finale." target="_blank" rel="noopener" data-i18n="ctaBtn">Valider sur WhatsApp</a>
+</section>
+</main>
 
-  <script>
-    const makeArt = (c1, c2) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${c1}"/>
-            <stop offset="100%" stop-color="${c2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="1200" height="650" fill="url(#g)"/>
-        <path d="M0 510 Q340 340 650 460 T1200 350 L1200 650 L0 650 Z" fill="#f3e6cd" fill-opacity="0.15"/>
-        <circle cx="950" cy="140" r="190" fill="#f6da98" fill-opacity="0.14"/>
-        <rect x="44" y="44" width="1112" height="562" rx="28" fill="none" stroke="#e5c683" stroke-opacity="0.35" stroke-width="2"/>
-      </svg>
-    `);
+<script>
+const makeScene = (title, sub, c1, c2) => 'data:image/svg+xml;utf8,' + encodeURIComponent(&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680"&gt; &lt;defs&gt; &lt;linearGradient id="g" x1="0" y1="0" x2="1" y2="1"&gt; &lt;stop offset="0%" stop-color="${c1}"/>
+<stop offset="100%" stop-color="${c2}"/&gt; &lt;/linearGradient&gt; &lt;/defs&gt; &lt;rect width="1200" height="680" fill="url(#g)"/&gt; &lt;path d="M0 540 Q320 390 640 500 T1200 410 L1200 680 L0 680 Z" fill="#f5e7c9" fill-opacity="0.14"/&gt; &lt;circle cx="600" cy="190" r="170" fill="#f5d58e" fill-opacity="0.12"/&gt; &lt;rect x="46" y="46" width="1108" height="588" rx="28" fill="none" stroke="#e5c683" stroke-opacity="0.45" stroke-width="2.5"/&gt; &lt;text x="600" y="340" text-anchor="middle" fill="#f7e6bf" font-family="Georgia, serif" font-size="64" letter-spacing="3"&gt;${title}</text>
+<text x="600" y="395" text-anchor="middle" fill="#e5c683" font-family="Arial, sans-serif" font-size="26" letter-spacing="4">${sub}&lt;/text&gt; &lt;/svg&gt;);
 
-    document.getElementById('heroBg').src = makeArt('#463218', '#1d150c');
+document.getElementById('heroBg').src = makeScene('ROYAL BENFLIS', 'APERÇU DÉMO · CONSTANTINE', '#4a3417', '#17120c');
 
-    const HALLS = [
-      { name: 'Salon Royal', cap: '350 invités max', price: '4 500 DZD / invité', badge: 'Prestige', img: makeArt('#5a4016', '#21180d') },
-      { name: 'Salon Sofiane', cap: '260 invités max', price: '3 800 DZD / invité', badge: 'Populaire', img: makeArt('#47341a', '#1b140c') },
-      { name: 'Jardin Réception', cap: '400 invités max', price: '3 200 DZD / invité', badge: 'Plein air', img: makeArt('#26422d', '#121b14') }
-    ];
+const HALLS = [
+{ name: 'Salon Royal', cap: '350 invités max', price: '4 500 DZD / invité', badge: 'Prestige', img: makeScene('SALON ROYAL', 'APERÇU DÉMO', '#5d4219', '#1e160c') },
+{ name: 'Salon Sofiane', cap: '260 invités max', price: '3 800 DZD / invité', badge: 'Populaire', img: makeScene('SALON SOFIANE', 'APERÇU DÉMO', '#48341b', '#19130c') },
+{ name: 'Jardin Réception', cap: '400 invités max', price: '3 200 DZD / invité', badge: 'Plein air', img: makeScene('JARDIN RÉCEPTION', 'APERÇU DÉMO', '#27442e', '#111a13') }
+ ];
 
-    const reservations = [
-      { client: 'Famille Mansouri', hall: 'Salon Royal', date: '2027-01-12', pax: 280, total: 1260000, paid: 600000 },
-      { client: 'Réception Groupe SA', hall: 'Salon Sofiane', date: '2027-01-24', pax: 200, total: 760000, paid: 350000 },
-      { client: 'Dîner de Gala', hall: 'Jardin Réception', date: '2027-02-05', pax: 210, total: 672000, paid: 200000 }
-    ];
+const reservations = [
+{ client: 'Famille Mansouri', hall: 'Salon Royal', date: '2027-01-12', pax: 280, total: 1260000, paid: 600000 },
+{ client: 'Réception Groupe SA', hall: 'Salon Sofiane', date: '2027-01-24', pax: 200, total: 760000, paid: 350000 },
+{ client: 'Dîner de Gala', hall: 'Jardin Réception', date: '2027-02-05', pax: 210, total: 672000, paid: 200000 }
+ ];
 
-    const tables = ['free','vip','booked','free','vip','free','booked','free','vip','free'];
-    const guests = [
-      { name: 'Karim Benflis', table: 'T-01 (VIP)', code: 'RB-VIP-2027-01', entered: true },
-      { name: 'Nadia Haddad', table: 'T-02 (VIP)', code: 'RB-VIP-2027-02', entered: false },
-      { name: 'Yacine Touati', table: 'T-05', code: 'RB-VIP-2027-03', entered: false },
-      { name: 'Meriem Zerrouki', table: 'T-08', code: 'RB-VIP-2027-04', entered: true }
-    ];
+const tables = ['free','vip','booked','free','vip','free','booked','free','vip','free'];
+const guests = [
+{ name: 'Karim Benflis', table: 'T-01 (VIP)', code: 'RB-VIP-2027-01', entered: true },
+{ name: 'Nadia Haddad', table: 'T-02 (VIP)', code: 'RB-VIP-2027-02', entered: false },
+{ name: 'Yacine Touati', table: 'T-05', code: 'RB-VIP-2027-03', entered: false },
+{ name: 'Meriem Zerrouki', table: 'T-08', code: 'RB-VIP-2027-04', entered: true }
+ ];
 
-    let pin = '';
-    let scanIdx = 0;
+let pin = '';
+let scanIdx = 0;
 
-    const I18N = {
-      fr: {
-        strip: 'SUITE COMPLÈTE DÉMO — Royal Benflis (Vitrine + Gestion + Finances + Contrôle QR)',
-        navVitrine: 'Salles', navSim: 'Devis', navPro: 'Gestion Pro',
-        welcome: 'BIENVENUE',
-        heroTitle: 'L\'art de recevoir, <em>avec élégance.</em>',
-        heroSub: 'Vitrine client haut de gamme, simulateur de devis instantané, calendrier, acomptes, plan de tables et contrôle d\'accès QR réunis dans une seule plateforme.',
-        ctaSim: 'Simuler un devis', tagCal: 'Calendrier & Acomptes', tagTbl: 'Tables', tagGst: 'Invités & QR',
-        hallsTitle: 'Nos Salles & Espaces VIP', hallsSub: 'Présentation publique prête pour votre domaine .com',
-        simTitle: 'Simulateur de Réservation & Devis', simBadge: 'Calcul instantané pour vos clients',
-        lblHall: 'Salle', lblPax: 'Invités', lblPack: 'Formule', estLabel: 'Estimation totale indicative :',
-        sendQuoteWa: 'Envoyer cette demande sur WhatsApp',
-        pinTitle: 'Espace Gestion & Administration',
-        pinSub: 'Saisissez un code PIN démo (4 chiffres) ou cliquez sur un rôle pour tester l\'espace interne',
-        demoRoleHint: 'وضع العرض التجريبي — اختر الدور للدخول السريع',
-        rAdmin: 'Accès total : Finances, acomptes & tarifs',
-        rManager: 'Planning des salles & plan de tables',
-        rReception: 'Accueil invités & contrôle QR',
-        activeRoleTxt: 'Rôle actif :',
-        tCal: 'Calendrier & Acomptes', tTbl: 'Plan de Tables', tGst: 'Invités & Contrôle QR',
-        kEv: 'Réservations actives', kTot: 'Chiffre prévisionnel', kPd: 'Acomptes encaissés', kRs: 'Reste à encaisser',
-        addResTitle: 'Nouvelle réservation & acompte', lblClient: 'Client', lblDate: 'Date',
-        lblTotal: 'Total (DZD)', lblPaid: 'Acompte', lblRest: 'Reste', btnSaveRes: 'Ajouter au planning démo',
-        listResTitle: 'Suivi des réservations & soldes',
-        tblTitle: 'Plan de tables interactif', tblLegend: 'Libre → VIP → Réservée',
-        gstTitle: 'Liste des invités VIP', lblStatus: 'Statut',
-        qrHead: 'Contrôle d\'accès Entrée (Démo QR)', qrDesc: 'Simulez le scan d\'une invitation numérique à l\'entrée de la salle',
-        btnScan: 'Simuler un scan d\'entrée',
-        ctaTitle: 'Prêt à déployer votre plateforme officielle (.com) ?',
-        ctaSub: 'Livraison complète avec vos vraies photos, domaine .com, sauvegarde sécurisée et formation de votre équipe.',
-        ctaBtn: 'Confirmer sur WhatsApp'
-      },
-      ar: {
-        strip: 'منظومة متكاملة تجريبية — Royal Benflis (واجهة زبائن + تسيير + عرابين + سكانار QR)',
-        navVitrine: 'القاعات', navSim: 'حساب السعر', navPro: 'الإدارة',
-        welcome: 'مرحباً بكم',
-        heroTitle: 'فن الاستقبال، <em>بكل فخامة.</em>',
-        heroSub: 'واجهة زبائن راقية، حاسبة أسعار فورية، رزنامة الحجوزات، تتبع العرابين، مخطط الطاولات، وسكانار الدخول QR في منصة واحدة.',
-        ctaSim: 'احسب تكلفة مناسبتك', tagCal: 'الرزنامة والعرابين', tagTbl: 'الطاولات', tagGst: 'المدعوون و QR',
-        hallsTitle: 'قاعاتنا وفضاءاتنا الملكية', hallsSub: 'واجهة جاهزة للربط مع دومين .com الرسمي',
-        simTitle: 'حاسبة الحجز وعرض السعر الفوري', simBadge: 'تقدير فوري للزبائن',
-        lblHall: 'القاعة', lblPax: 'عدد المدعوين', lblPack: 'الباقة', estLabel: 'التكلفة التقديرية الإجمالية:',
-        sendQuoteWa: 'إرسال الطلب مباشرة عبر واتساب',
-        pinTitle: 'فضاء الإدارة والتسيير الداخلي',
-        pinSub: 'أدخل رمز PIN تجريبي (4 أرقام) أو اختر دوراً للدخول الفوري',
-        demoRoleHint: 'وضع العرض التجريبي — اختر الدور للدخول السريع',
-        rAdmin: 'صلاحيات كاملة: المالية، العرابين والأسعار',
-        rManager: 'جدولة القاعات ومخطط الطاولات',
-        rReception: 'استقبال الضيوف وسكانار QR',
-        activeRoleTxt: 'الدور النشط:',
-        tCal: 'الرزنامة والعرابين', tTbl: 'مخطط الطاولات', tGst: 'المدعوون وسكانار QR',
-        kEv: 'حجوزات نشطة', kTot: 'إجمالي العقود', kPd: 'العرابين المقبوضة', kRs: 'الباقي للتحصيل',
-        addResTitle: 'إضافة حجز وعربون', lblClient: 'الزبون', lblDate: 'التاريخ',
-        lblTotal: 'الإجمالي (دج)', lblPaid: 'العربون', lblRest: 'الباقي', btnSaveRes: 'إضافة للجدول التجريبي',
-        listResTitle: 'متابعة الحجوزات والمستحقات',
-        tblTitle: 'مخطط الطاولات التفاعلي', tblLegend: 'متاحة → VIP → محجوزة',
-        gstTitle: 'قائمة المدعوين VIP', lblStatus: 'الحالة',
-        qrHead: 'مراقبة الدخول عند الباب (تجربة QR)', qrDesc: 'جرّب مسح بطاقة دعوة رقمية لتأكيد دخول الضيف',
-        btnScan: 'تجربة مسح تذكرة QR',
-        ctaTitle: 'جاهزين لإطلاق منصتكم الرسمية (.com)؟',
-        ctaSub: 'تسليم كامل بالصور الحقيقية، دومين .com، حماية البيانات وتدريب الفريق.',
-        ctaBtn: 'تأكيد عبر واتساب'
-      }
-    };
+const I18N = {
+fr: {
+strip: 'APERÇU DÉMO — Royal Benflis (Vitrine + Devis + Gestion + Tables + QR)',
+navVitrine: 'Salles', navSim: 'Devis', navPro: 'Gestion Pro',
+welcome: 'APERÇU INTERACTIF',
+heroTitle: 'L'art de recevoir, <em>avec élégance.</em>',
+heroSub: 'Maquette fonctionnelle prête pour validation : présentation des salles, simulateur de devis WhatsApp, suivi des acomptes, plan de tables et contrôle d'entrée QR.',
+ctaSim: 'Simuler un devis', tagCal: 'Calendrier & Acomptes', tagTbl: 'Tables', tagGst: 'Invités & QR',
+hallsTitle: 'Nos Salles & Espaces VIP', hallsSub: 'Visuels démo · Remplaçables par vos photos HD',
+simTitle: 'Simulateur de Réservation & Devis', simBadge: 'Calcul instantané pour vos clients',
+lblHall: 'Salle', lblPax: 'Invités', lblPack: 'Formule',
+sendQuoteWa: 'Envoyer cette demande sur WhatsApp',
+pinTitle: 'Espace Gestion & Administration',
+pinSub: 'Saisissez un code PIN démo (4 chiffres) ou choisissez un rôle pour tester l'espace interne',
+demoRoleHint: 'معاينة تجريبية — اختر الدور للدخول السريع',
+rAdmin: 'Accès total : Finances, acomptes & tarifs',
+rManager: 'Planning des salles & plan de tables',
+rReception: 'Accueil invités & contrôle QR',
+activeRoleTxt: 'Rôle actif :',
+tCal: 'Calendrier & Acomptes', tTbl: 'Plan de Tables', tGst: 'Invités & Contrôle QR',
+kEv: 'Réservations actives', kTot: 'Chiffre prévisionnel', kPd: 'Acomptes encaissés', kRs: 'Reste à encaisser',
+addResTitle: 'Nouvelle réservation & acompte', lblClient: 'Client', lblDate: 'Date',
+lblTotal: 'Total (DZD)', lblPaid: 'Acompte', lblRest: 'Reste', btnSaveRes: 'Ajouter au planning démo',
+listResTitle: 'Suivi des réservations & soldes',
+tblTitle: 'Plan de tables interactif', tblLegend: 'Libre → VIP → Réservée',
+gstTitle: 'Liste des invités VIP', lblStatus: 'Statut',
+qrHead: 'Contrôle d'accès Entrée (Démo QR)', qrDesc: 'Simulez le scan d'une invitation numérique à l'entrée de la salle',
+btnValidate: 'Valider ce code', btnScan: 'Simuler un scan',
+ctaTitle: 'Validation de l'aperçu avant déploiement final',
+ctaSub: 'Version définitive sur domaine .com avec vos photos HD, sécurité renforcée, sauvegardes et accompagnement équipe.',
+ctaBtn: 'Valider sur WhatsApp'
+},
+ar: {
+strip: 'معاينة تجريبية — Royal Benflis (واجهة + تسعير + تسيير + طاولات + QR)',
+navVitrine: 'القاعات', navSim: 'حساب السعر', navPro: 'الإدارة',
+welcome: 'معاينة تفاعلية',
+heroTitle: 'فن الاستقبال، <em>بكل فخامة.</em>',
+heroSub: 'نموذج عملي جاهز للمعاينة: عرض القاعات، حاسبة أسعار واتساب، تتبع العرابين، مخطط الطاولات، ومراقبة الدخول QR.',
+ctaSim: 'احسب تكلفة مناسبتك', tagCal: 'الرزنامة والعرابين', tagTbl: 'الطاولات', tagGst: 'المدعوون و QR',
+hallsTitle: 'قاعاتنا وفضاءاتنا الملكية', hallsSub: 'صور معاينة · تُستبدل بصوركم الحقيقية',
+simTitle: 'حاسبة الحجز وعرض السعر الفوري', simBadge: 'تقدير فوري للزبائن',
+lblHall: 'القاعة', lblPax: 'عدد المدعوين', lblPack: 'الباقة',
+sendQuoteWa: 'إرسال الطلب مباشرة عبر واتساب',
+pinTitle: 'فضاء الإدارة والتسيير الداخلي',
+pinSub: 'أدخل رمز PIN تجريبي (4 أرقام) أو اختر دوراً لتجربة الفضاء الداخلي',
+demoRoleHint: 'معاينة تجريبية — اختر الدور للدخول السريع',
+rAdmin: 'صلاحيات كاملة: المالية، العرابين والأسعار',
+rManager: 'جدولة القاعات ومخطط الطاولات',
+rReception: 'استقبال الضيوف وسكانار QR',
+activeRoleTxt: 'الدور النشط:',
+tCal: 'الرزنامة والعرابين', tTbl: 'مخطط الطاولات', tGst: 'المدعوون وسكانار QR',
+kEv: 'حجوزات نشطة', kTot: 'إجمالي العقود', kPd: 'العرابين المقبوضة', kRs: 'الباقي للتحصيل',
+addResTitle: 'إضافة حجز وعربون', lblClient: 'الزبون', lblDate: 'التاريخ',
+lblTotal: 'الإجمالي (دج)', lblPaid: 'العربون', lblRest: 'الباقي', btnSaveRes: 'إضافة للجدول التجريبي',
+listResTitle: 'متابعة الحجوزات والمستحقات',
+tblTitle: 'مخطط الطاولات التفاعلي', tblLegend: 'متاحة → VIP → محجوزة',
+gstTitle: 'قائمة المدعوين VIP', lblStatus: 'الحالة',
+qrHead: 'مراقبة الدخول عند الباب (معاينة QR)', qrDesc: 'جرّب تأكيد بطاقة دعوة رقمية عند مدخل القاعة',
+btnValidate: 'تأكيد الرمز', btnScan: 'محاكاة مسح',
+ctaTitle: 'اعتماد المعاينة قبل الإطلاق النهائي',
+ctaSub: 'النسخة النهائية بدومين .com مع صوركم الحقيقية، حماية إضافية، نسخ احتياطي وتدريب الفريق.',
+ctaBtn: 'اعتماد عبر واتساب'
+}
+};
 
-    function setLang(lang) {
-      const l = lang === 'ar' ? 'ar' : 'fr';
-      document.documentElement.lang = l;
-      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('btnFr').classList.toggle('active', l === 'fr');
-      document.getElementById('btnAr').classList.toggle('active', l === 'ar');
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (I18N[l][k]) el.innerHTML = I18N[l][k];
-      });
-      renderAll();
-    }
+function setLang(lang) {
+const l = lang === 'ar' ? 'ar' : 'fr';
+document.documentElement.lang = l;
+document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+document.getElementById('btnFr').classList.toggle('active', l === 'fr');
+document.getElementById('btnAr').classList.toggle('active', l === 'ar');
+document.querySelectorAll('[data-i18n]').forEach(el => {
+const k = el.getAttribute('data-i18n');
+if (I18N[l][k]) el.innerHTML = I18N[l][k];
+});
+renderAll();
+}
 
-    function calcQuote() {
-      const rate = Number(document.getElementById('simHall').value || 4500);
-      const pax = Number(document.getElementById('simPax').value || 200);
-      const pack = Number(document.getElementById('simPack').value || 0);
-      const total = rate * pax + pack;
-      document.getElementById('quoteTotal').textContent = `${total.toLocaleString('fr-FR')} DZD`;
-      const hallName = document.getElementById('simHall').selectedOptions[0].text.split('(')[0].trim();
-      const msg = `Bonjour Royal Benflis, je souhaite réserver : ${hallName}, ${pax} invités (Estimation : ${total.toLocaleString('fr-FR')} DZD).`;
-      document.getElementById('waQuoteBtn').href = `https://wa.me/213795178720?text=${encodeURIComponent(msg)}`;
-    }
+function calcQuote() {
+const ar = document.documentElement.lang === 'ar';
+const rate = Number(document.getElementById('simHall').value || 4500);
+const rawPax = document.getElementById('simPax').value;
+const pax = rawPax === '' ? 200 : Math.max(1, Number(rawPax));
+const pack = Number(document.getElementById('simPack').value || 0);
+const total = rate * pax + pack;
+document.getElementById('quoteNote').textContent = ar
+? التكلفة التقديرية (${pax} مدعو${rawPax === '' ? ' - افتراضي' : ''}):
+: Estimation totale indicative (${pax} invités${rawPax === '' ? ' · défaut' : ''}) :;
+document.getElementById('quoteTotal').textContent = ${total.toLocaleString('fr-FR')} DZD; const hallName = document.getElementById('simHall').selectedOptions[0].text.split('(')[0].trim(); const msg =Bonjour Royal Benflis, je souhaite réserver : ${hallName}, ${pax} invités (Estimation : ${total.toLocaleString('fr-FR')} DZD).;
+document.getElementById('waQuoteBtn').href = https://wa.me/213795178720?text=${encodeURIComponent(msg)}`;
+}
 
-    function buildKeypad() {
-      const keys = ['1','2','3','4','5','6','7','8','9','Effacer','0','⌫'];
-      document.getElementById('keypad').innerHTML = keys.map(k =>
-        `<button class="key" onclick="pressPin('${k}')">${k}</button>`
-      ).join('');
-    }
+function buildKeypad() {
+const keys = ['1','2','3','4','5','6','7','8','9','Effacer','0','⌫'];
+document.getElementById('keypad').innerHTML = keys.map(k =>
+<button class="key" onclick="pressPin('${k}')">${k}&lt;/button>
+).join('');
+}
 
-    function pressPin(k) {
-      if (k === 'Effacer') pin = '';
-      else if (k === '⌫') pin = pin.slice(0, -1);
-      else if (pin.length < 4) pin += k;
-      document.querySelectorAll('#pinDots .dot').forEach((d, i) => d.classList.toggle('on', i < pin.length));
-      if (pin.length === 4) {
-        pin = '';
-        setTimeout(() => document.querySelectorAll('#pinDots .dot').forEach(d => d.classList.remove('on')), 300);
-        document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+function pressPin(k) {
+if (k === 'Effacer') pin = '';
+else if (k === '⌫') pin = pin.slice(0, -1);
+else if (pin.length < 4) pin += k;
+document.querySelectorAll('#pinDots .dot').forEach((d, i) => d.classList.toggle('on', i < pin.length));
+if (pin.length === 4) {
+pin = '';
+setTimeout(() => document.querySelectorAll('#pinDots .dot').forEach(d => d.classList.remove('on')), 300);
+document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+}
+}
 
-    function setRole(r) {
-      ['Admin','Manager','Reception'].forEach(x => document.getElementById('role' + x).classList.toggle('active', x === r));
-      document.getElementById('activeRoleName').textContent = `${r} (Démo Complète)`;
-      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
-    }
+function setRole(r) {
+['Admin','Manager','Reception'].forEach(x => document.getElementById('role' + x).classList.toggle('active', x === r));
+document.getElementById('activeRoleName').textContent = ``${r} (Démo)`;
+document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+}
 
-    function switchTab(t) {
-      ['cal','tables','guests'].forEach(x => {
-        document.getElementById('tab' + x[0].toUpperCase() + x.slice(1)).classList.toggle('active', x === t);
-        document.getElementById('view' + x[0].toUpperCase() + x.slice(1)).classList.toggle('hidden', x !== t);
-      });
-    }
+function switchTab(t) {
+['cal','tables','guests'].forEach(x => {
+document.getElementById('tab' + x[0].toUpperCase() + x.slice(1)).classList.toggle('active', x === t);
+document.getElementById('view' + x[0].toUpperCase() + x.slice(1)).classList.toggle('hidden', x !== t);
+});
+}
 
-    function addReservation() {
-      const client = document.getElementById('bClient').value.trim();
-      if (!client) return;
-      reservations.unshift({
-        client,
-        hall: document.getElementById('bHall').value,
-        date: document.getElementById('bDate').value || '2027-02-20',
-        pax: Number(document.getElementById('bPax').value || 200),
-        total: Number(document.getElementById('bTotal').value || 900000),
-        paid: Number(document.getElementById('bPaid').value || 300000)
-      });
-      document.getElementById('bClient').value = '';
-      renderAll();
-    }
+function addReservation() {
+const client = document.getElementById('bClient').value.trim();
+if (!client) return;
+reservations.unshift({
+client,
+hall: document.getElementById('bHall').value,
+date: document.getElementById('bDate').value || '2027-02-20',
+pax: Number(document.getElementById('bPax').value || 200),
+total: Number(document.getElementById('bTotal').value || 900000),
+paid: Number(document.getElementById('bPaid').value || 300000)
+});
+document.getElementById('bClient').value = '';
+renderAll();
+}
 
-    function toggleTable(i) {
-      const seq = ['free', 'vip', 'booked'];
-      tables[i] = seq[(seq.indexOf(tables[i]) + 1) % seq.length];
-      renderTables();
-    }
+function toggleTable(i) {
+const seq = ['free', 'vip', 'booked'];
+tables[i] = seq[(seq.indexOf(tables[i]) + 1) % seq.length];
+renderTables();
+}
 
-    function toggleGuest(i) {
-      guests[i].entered = !guests[i].entered;
-      renderGuests();
-    }
+function toggleGuest(i) {
+guests[i].entered = !guests[i].entered;
+renderGuests();
+}
 
-    function simulateScan() {
-      const ar = document.documentElement.lang === 'ar';
-      const g = guests[scanIdx % guests.length];
-      g.entered = true;
-      scanIdx++;
-      document.getElementById('qrCodePreview').textContent = g.code;
-      document.getElementById('scanResult').textContent = ar
-        ? `✓ تم التحقق: ${g.name} — ${g.table}`
-        : `✓ Accès validé : ${g.name} — ${g.table}`;
-      renderGuests();
-    }
+function validateCurrentCode() {
+const ar = document.documentElement.lang === 'ar';
+const code = document.getElementById('qrCodePreview').textContent.trim();
+const g = guests.find(x => x.code === code) || guests[0];
+g.entered = true;
+document.getElementById('scanResult').textContent = ar
+? ✓ تم تأكيد الرمز: ${g.name} — ${g.table}
+: ✓ Code validé : ${g.name} — ${g.table};
+renderGuests();
+}
 
-    function renderHalls() {
-      const ar = document.documentElement.lang === 'ar';
-      document.getElementById('hallsGrid').innerHTML = HALLS.map(h => `
-        <article class="hall-card">
-          <div class="hall-img">
-            <img src="${h.img}" alt="${h.name}" />
-            <span class="hall-tag">${h.badge}</span>
-          </div>
-          <div class="hall-body">
-            <div>
-              <h3>${h.name}</h3>
-              <div class="hall-meta">${h.cap} · <b>${h.price}</b></div>
-            </div>
-            <a class="btn-gold" style="text-align:center" href="#simulateur">${ar ? 'احسب السعر لهذه القاعة' : 'Simuler cette salle'}</a>
-          </div>
-        </article>
-      `).join('');
-    }
+function simulateScan() {
+const g = guests[scanIdx % guests.length];
+scanIdx++;
+document.getElementById('qrCodePreview').textContent = g.code;
+validateCurrentCode();
+}
 
-    function renderReservations() {
-      const tot = reservations.reduce((s, r) => s + r.total, 0);
-      const paid = reservations.reduce((s, r) => s + r.paid, 0);
-      document.getElementById('kEvents').textContent = reservations.length;
-      document.getElementById('kTotal').textContent = `${tot.toLocaleString('fr-FR')} DZD`;
-      document.getElementById('kPaid').textContent = `${paid.toLocaleString('fr-FR')} DZD`;
-      document.getElementById('kRest').textContent = `${(tot - paid).toLocaleString('fr-FR')} DZD`;
+function renderHalls() {
+const ar = document.documentElement.lang === 'ar';
+document.getElementById('hallsGrid').innerHTML = HALLS.map(h => &lt;article class="hall-card"&gt; &lt;div class="hall-img"&gt; &lt;img src="${h.img}" alt="${h.name}" /&gt; &lt;span class="hall-tag"&gt;${h.badge}</span>
+</div>
+<div class="hall-body">
+<div>
+<h3>${h.name}&lt;/h3&gt; &lt;div class="hall-meta"&gt;${h.cap} · <b>${h.price}&lt;/b&gt;&lt;/div&gt; &lt;/div&gt; &lt;a class="btn-gold" style="text-align:center" href="#simulateur"&gt;${ar ? 'احسب السعر لهذه القاعة' : 'Simuler cette salle'}</a>
+</div>
+</article>
+`).join('');
+}
 
-      document.getElementById('resTable').innerHTML = reservations.map(r => {
-        const rest = Math.max(0, r.total - r.paid);
-        return `
-          <tr>
-            <td><b>${r.client}</b></td>
-            <td>${r.hall}</td>
-            <td>${r.date}</td>
-            <td class="status-ok">${r.paid.toLocaleString('fr-FR')} DZD</td>
-            <td class="status-warn">${rest.toLocaleString('fr-FR')} DZD</td>
-          </tr>
-        `;
-      }).join('');
-    }
+function renderReservations() {
+const tot = reservations.reduce((s, r) => s + r.total, 0);
+const paid = reservations.reduce((s, r) => s + r.paid, 0);
+document.getElementById('kEvents').textContent = reservations.length;
+document.getElementById('kTotal').textContent = ${tot.toLocaleString('fr-FR')} DZD`; document.getElementById('kPaid').textContent = `$`{paid.toLocaleString('fr-FR')} DZD`; document.getElementById('kRest').textContent =${(tot - paid).toLocaleString('fr-FR')} DZD`;
 
-    function renderTables() {
-      const ar = document.documentElement.lang === 'ar';
-      const lbl = { free: ar ? 'متاحة' : 'Libre', vip: 'VIP', booked: ar ? 'محجوزة' : 'Réservée' };
-      document.getElementById('tablesGrid').innerHTML = tables.map((st, i) =>
-        `<button class="tbl-item ${st}" onclick="toggleTable(${i})"><b>Table ${i + 1}</b><div style="font-size:0.78rem;margin-top:4px">${lbl[st]}</div></button>`
-      ).join('');
-    }
+document.getElementById('resTable').innerHTML = reservations.map(r => {
+const rest = Math.max(0, r.total - r.paid);
+return &lt;tr&gt; &lt;td&gt;&lt;b&gt;${r.client}</b></td>
+<td>${r.hall}&lt;/td&gt; &lt;td&gt;${r.date}</td>
+<td class="status-ok">${r.paid.toLocaleString('fr-FR')}&lt;/td&gt; &lt;td class="status-warn"&gt;${rest.toLocaleString('fr-FR')}</td>
+</tr>
+`;
+}).join('');
+}
 
-    function renderGuests() {
-      const ar = document.documentElement.lang === 'ar';
-      const q = (document.getElementById('gSearch').value || '').toLowerCase();
-      document.getElementById('guestsTable').innerHTML = guests
-        .filter(g => g.name.toLowerCase().includes(q) || g.table.toLowerCase().includes(q))
-        .map((g, i) => `
-          <tr>
-            <td><b>${g.name}</b></td>
-            <td>${g.table}</td>
-            <td class="${g.entered ? 'status-ok' : 'status-warn'}">${g.entered ? (ar ? 'حاضر ✓' : 'Entré ✓') : (ar ? 'في الانتظار' : 'Attendu')}</td>
-            <td><button class="pill-btn" style="color:var(--ink);border-color:var(--border)" onclick="toggleGuest(${i})">${ar ? 'تبديل' : 'Valider'}</button></td>
-          </tr>
-        `).join('');
-    }
+function renderTables() {
+const ar = document.documentElement.lang === 'ar';
+const lbl = { free: ar ? 'متاحة' : 'Libre', vip: 'VIP', booked: ar ? 'محجوزة' : 'Réservée' };
+document.getElementById('tablesGrid').innerHTML = tables.map((st, i) =>
+<button class="tbl-item${st}" onclick="toggleTable({i + 1}</b><div style="font-size:0.78rem;margin-top:4px">${lbl[st]}&lt;/div&gt;&lt;/button>
+).join('');
+}
 
-    function renderAll() {
-      renderHalls();
-      calcQuote();
-      renderReservations();
-      renderTables();
-      renderGuests();
-    }
+function renderGuests() {
+const ar = document.documentElement.lang === 'ar';
+const q = (document.getElementById('gSearch').value || '').toLowerCase();
+document.getElementById('guestsTable').innerHTML = guests
+.filter(g => g.name.toLowerCase().includes(q) || g.table.toLowerCase().includes(q))
+.map((g, i) => &lt;tr&gt; &lt;td&gt;&lt;b&gt;${g.name}</b></td>
+<td>{g.entered ? 'status-ok' : 'status-warn'}">{i})">${ar ? 'تبديل' : 'Valider'}</button></td>
+</tr>
+`).join('');
+}
 
-    buildKeypad();
-    setLang('fr');
-  </script>
+function renderAll() {
+renderHalls();
+calcQuote();
+renderReservations();
+renderTables();
+renderGuests();
+}
+
+buildKeypad();
+setLang('fr');
+</script>
 </body>
 </html>
